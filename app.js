@@ -75,17 +75,6 @@ const time = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 function ask(t, y, fn){ $('#dlgT').textContent = t; $('#dlgY').textContent = y; $('#dlgY').onclick = () => { $('#dlg').close(); fn(); }; $('#dlgN').onclick = () => $('#dlg').close(); $('#dlg').showModal(); }
 
 /* ---------- الرئيسية ---------- */
-// ورقة إجابة مظللة وقلم
-function art(){
-  const pick = [2, 0, 3, 1, 2, 0], bub = (r, c) => {
-    const x = 330 - c * 62, y = 92 + r * 62, on = pick[r] === c && r < 5;
-    return `<circle cx="${x}" cy="${y}" r="21" fill="${on ? '#4b1736' : '#fff'}" stroke="#c4697f" stroke-width="3"/>${on ? '' : `<text x="${x}" y="${y + 7}" text-anchor="middle" font-size="19" font-weight="600" fill="#a8506a">${LET[c]}</text>`}`;
-  };
-  return `<svg class="art" viewBox="0 0 480 430" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-  <g transform="rotate(-5 240 240)"><path d="M66 40h370v440H66z" fill="#33102a"/><path d="M52 24h370v450H52z" fill="#f8d3d8"/><path d="M52 24h370v8H52z" fill="#fff"/><path d="M52 24h26v450H52z" fill="#eebac3"/>
-  ${[0,1,2,3,4,5].map(r => `<text x="396" y="${100 + r * 62}" text-anchor="middle" font-size="21" font-weight="700" fill="#4b1736">${r + 1}</text><path d="M58 ${84 + r * 62}h14v16H58z" fill="#4b1736"/>${[0,1,2,3].map(c => bub(r, c)).join('')}`).join('')}</g>
-  <g transform="translate(318 372) rotate(-38)"><path d="M6 14l40-10h130v40H46z" fill="#33102a" opacity=".45"/><path d="M0 0l44-19v38z" fill="#f6dfc0"/><path d="M0 0l15-6.500v13z" fill="#2a0f1f"/><path d="M44-19h126v13H44z" fill="#ffd36b"/><path d="M44-6h126V7H44z" fill="#f3b62b"/><path d="M44 7h126v12H44z" fill="#c98a12"/></g></svg>`;
-}
 function home(){
   ses = null; const s = S.set, seen = Q.filter(q => S.seen[q.i]).length, m = mistakes().length, h = S.hist;
   const r = (name, v, body) => `<label class="pick"><input type="radio" name="${name}" value="${v}" ${String(s[name]) === String(v) ? 'checked' : ''}><span>${body}</span></label>`;
@@ -103,7 +92,7 @@ function home(){
       <label class="f">المصدر<select name="y">${op('','كل الملف',s.y)}${op('1','المحدد في الملف',s.y)}</select></label>
     </div></details>
     <p class="small mute" id="note" role="status"></p>
-  </form></div>${art()}</div></div>
+  </form></div></div></div>
   <div class="wrap page two">
   <section><h2>موضوعات المقرر</h2>${B.units.map((u, k) => { const l = Q.filter(q => q.u === k), d = l.filter(q => S.seen[q.i]).length; return `<div class="topic"><span>${esc(u.t)}</span><div class="bar" aria-hidden="true"><i style="width:${d / l.length * 100}%"></i></div><b>${d}/${l.length}</b></div>`; }).join('')}</section>
   <section style="margin-top:0"><h2>تقدمك</h2><dl class="stats"><div><dt>سؤالاً مرّ عليك من ${Q.length}</dt><dd>${seen}</dd></div><div><dt>اختبار مكتمل</dt><dd>${h.length}</dd></div>${h.length ? `<div><dt>أفضل نتيجة</dt><dd>${Math.max(...h.map(x => x.p))}%</dd></div>` : ''}</dl>
